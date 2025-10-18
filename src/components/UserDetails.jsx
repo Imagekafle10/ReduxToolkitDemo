@@ -6,12 +6,13 @@ import { fetchUser } from "../api/fetchUser.api";
 import { fetchName } from "../api/fetchName.api";
 import { addUser, deleteUser } from "../store/slices/UserSlice";
 import { DeleteOutlined } from "@ant-design/icons";
+import {LoadingOutlined} from '@ant-design/icons'
 
 
 const UserDetails = () => {
   const dispatch = useDispatch();
-  const { data,datas } = useSelector((state) => state.users);
-  const [dummyShow, setDummyShow] = useState(false);
+  const { data,datas,loading } = useSelector((state) => state.users);
+  const [dummyShow, setDummyShow] = useState();
   const handleClick = (payload) => {
     console.log(payload);
     dispatch(addUser(payload));
@@ -28,8 +29,9 @@ dispatch(deleteUser(id));
   const handleDummy = () =>{
   setDummyShow(!dummyShow);
   }
-  return (
-    <Wrapper>
+  return (<>
+  {loading && <LoadingOutlined /> ||
+  <Wrapper>
       <div className="content">
         <div className="admin-table">
           <div className="admin-subtitle">List of User Details</div>
@@ -80,6 +82,12 @@ dispatch(deleteUser(id));
         <DeleteAllUser />
       </div>
     </Wrapper>
+
+
+  }
+  
+  
+  </>
   );
 };
 
